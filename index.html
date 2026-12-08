@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIR CRÈME — A Little Scoop of Heaven</title>
+  <meta name="description" content="Noir Crème is an artisanal luxury ice cream house celebrating slow-churned softness, toasted Marcona almonds, and Madagascar Bourbon vanilla cream." />
+
+  <!-- Google Fonts: Luxury Editorial Serif & Clean Geometric Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-obsidian text-cream">
+
+  <!-- Animated Loading Screen While 31 Frames Preload -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite">
+    <div class="preloader-inner text-center">
+      <div class="brand-crest mx-auto mb-3" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+          <circle cx="32" cy="32" r="30" stroke="#E9C796" stroke-opacity="0.45" stroke-width="1.2" />
+          <path d="M22 30c0-6 4.5-11 10-11s10 5 10 11c0 3.5-2 6.5-5 8l-5 12-5-12c-3-1.5-5-4.5-5-8Z" stroke="#DF8C4E" stroke-width="1.5" />
+          <circle cx="32" cy="27" r="3" fill="#F8E8D0" />
+        </svg>
+      </div>
+      <p class="preloader-brand font-serif mb-1">NOIR CRÈME</p>
+      <p class="preloader-tagline text-uppercase mb-4">Churning Velvet Softness</p>
+      <div class="preloader-track mx-auto">
+        <div id="preloader-fill" class="preloader-fill"></div>
+      </div>
+      <span id="preloader-text" class="preloader-percent d-inline-block mt-2">0%</span>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="top-progress-track" aria-hidden="true">
+    <div id="top-progress-bar" class="top-progress-bar"></div>
+  </div>
+
+  <!-- Luxury Fixed Navigation -->
+  <header>
+    <nav id="mainNav" class="navbar navbar-expand-lg navbar-dark fixed-top luxury-nav" aria-label="Primary Navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+          <span class="nav-crest" aria-hidden="true">NC</span>
+          <span class="nav-wordmark">NOIR CRÈME</span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+            <li class="nav-item"><a class="nav-link active" href="#hero">Temptation</a></li>
+            <li class="nav-item"><a class="nav-link" href="#perfect-scoop">The Scoop</a></li>
+            <li class="nav-item"><a class="nav-link" href="#creaminess">Creaminess</a></li>
+            <li class="nav-item"><a class="nav-link" href="#craft">Origins</a></li>
+            <li class="nav-item"><a class="nav-link" href="#flavours">Flavours</a></li>
+            <li class="nav-item"><a class="nav-link" href="#final-craving">Reserve</a></li>
+          </ul>
+          <div class="d-flex">
+            <button type="button" class="btn-atelier-outline" data-bs-toggle="modal" data-bs-target="#shopModal">
+              Shop Reserve
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         CONTINUOUS FRAME-BY-FRAME ANIMATION STAGE (SECTIONS 1 THROUGH 7)
+         One unified HTML5 Canvas driven by GSAP ScrollTrigger
+    ==================================================================== -->
+    <div id="story-stage" class="story-stage">
+
+      <!-- Persistent Full-Viewport Canvas Layer -->
+      <div class="canvas-stage" aria-hidden="true">
+        <canvas id="icecream-canvas" class="story-canvas"></canvas>
+        <div class="canvas-scrim"></div>
+      </div>
+
+      <div class="sections-flow">
+
+      <!-- ===============================================================
+           SECTION 1: HERO – THE FIRST TEMPTATION (Frames 01 → 05)
+      ================================================================ -->
+      <section id="hero" class="story-section section-hero d-flex align-items-center" aria-label="Hero: The First Temptation">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-5 col-md-8">
+              <div class="hero-content-wrap">
+                <p class="editorial-eyebrow hero-anim mb-3">
+                  Small-batch almond &amp; vanilla
+                </p>
+                <h1 class="display-luxury font-serif mb-3 hero-anim">
+                  A Little Scoop<br />
+                  of <span class="text-almond fst-italic">Heaven.</span>
+                </h1>
+                <p class="lead-story mb-4 hero-anim">
+                  Madagascar Bourbon vanilla custard folded with roasted Marcona almonds and finished in dark Belgian cocoa. Scroll slowly to lift the spoon.
+                </p>
+                <div class="d-flex flex-wrap gap-3 align-items-center hero-anim">
+                  <a href="#flavours" class="btn-atelier">
+                    Discover Our Flavours
+                  </a>
+                  <a href="#perfect-scoop" class="btn-atelier-ghost">
+                    Scroll the story <i class="bi bi-arrow-down ms-1"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Scroll-Down Indicator -->
+        <div id="scroll-indicator" class="scroll-indicator text-center">
+          <span class="scroll-label d-block mb-2">Scroll</span>
+          <span class="scroll-hairline d-block mx-auto"></span>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION 2: THE PERFECT SCOOP (Frames 06 → 11)
+      ================================================================ -->
+      <section id="perfect-scoop" class="story-section d-flex align-items-center" aria-label="The Perfect Scoop">
+        <div class="container">
+          <div class="row justify-content-end">
+            <div class="col-lg-4 col-md-7">
+              <div class="editorial-block text-md-end" data-reveal="up">
+                <span class="rule-accent ms-md-auto mb-3"></span>
+                <p class="editorial-kicker mb-2">The Perfect Scoop</p>
+                <h2 class="section-title font-serif mb-3">
+                  Drawn slow from <span class="text-custard fst-italic">copper.</span>
+                </h2>
+                <p class="story-copy ms-md-auto mb-4">
+                  Each batch rests overnight before churning, so every spoonful lifts dense, supple, and effortlessly curved.
+                </p>
+                <div class="editorial-figures d-inline-flex align-items-baseline gap-4 pt-3 border-top border-cocoa">
+                  <div>
+                    <span class="font-serif fs-2 text-custard">12</span>
+                    <span class="small text-muted-cream ms-1">min churn</span>
+                  </div>
+                  <div>
+                    <span class="font-serif fs-2 text-custard">48</span>
+                    <span class="small text-muted-cream ms-1">tubs nightly</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION 3: THE ART OF CREAMINESS (Frames 12 → 16)
+      ================================================================ -->
+      <section id="creaminess" class="story-section d-flex align-items-center" aria-label="The Art of Creaminess">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-5 col-md-8">
+              <div class="editorial-block" data-reveal="up">
+                <p class="editorial-kicker mb-2">The Art of Creaminess</p>
+                <h2 class="section-title font-serif mb-3">
+                  Softness that <span class="text-almond fst-italic">yields</span> on sight.
+                </h2>
+                <p class="story-copy mb-4">
+                  Pasture butterfat and warm almond oils balance into a silk ribbon that stretches softly from the spoon—never icy, never rigid.
+                </p>
+
+                <dl class="ledger-list mb-0">
+                  <div class="ledger-row">
+                    <dt>Serving temper</dt>
+                    <dd>-11.5°C for effortless spoon glide</dd>
+                  </div>
+                  <div class="ledger-row">
+                    <dt>Pure dairy</dt>
+                    <dd>18% Normandy cream, zero stabilizers</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION 4: A MOMENT OF INDULGENCE (Frames 17 → 20)
+      ================================================================ -->
+      <section id="indulgence" class="story-section d-flex align-items-center" aria-label="A Moment of Indulgence">
+        <div class="container">
+          <div class="row justify-content-between align-items-end gy-5">
+            <div class="col-lg-4 col-md-6">
+              <div class="editorial-block" data-reveal="up">
+                <p class="editorial-kicker mb-2">A Moment of Indulgence</p>
+                <h2 class="section-title font-serif mb-3">
+                  Time <span class="text-custard fst-italic">suspends</span> mid-air.
+                </h2>
+                <p class="story-copy mb-0">
+                  As darkness settles around the spoon, warm notes of split vanilla pod and toasted almond rise gently.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <div class="editorial-block text-md-end" data-reveal="up">
+                <blockquote class="whisper-quote font-serif fst-italic text-cream mb-2">
+                  “Luxury is the quiet hush right before cold velvet dissolves into warmth.”
+                </blockquote>
+                <span class="small text-almond">Maison Noir Crème</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION 5: CRAFTED TO PERFECTION (Frames 21 → 24)
+      ================================================================ -->
+      <section id="craft" class="story-section d-flex align-items-center" aria-label="Crafted to Perfection">
+        <div class="container">
+          <div class="row justify-content-end">
+            <div class="col-lg-5 col-md-8">
+              <div class="editorial-block" data-reveal="up">
+                <p class="editorial-kicker mb-2">Crafted to Perfection</p>
+                <h2 class="section-title font-serif mb-3">
+                  Four ingredients, <span class="text-almond fst-italic">nothing else.</span>
+                </h2>
+                <p class="story-copy mb-4">
+                  Every shade of cream and amber comes directly from roast, bean, and pasture.
+                </p>
+
+                <div class="row g-3 origin-ledger">
+                  <div class="col-6">
+                    <div class="origin-entry">
+                      <div class="fw-medium text-cream small">Marcona Almonds</div>
+                      <div class="xsmall text-muted-cream">Kettle-roasted in Spain</div>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="origin-entry">
+                      <div class="fw-medium text-cream small">Bourbon Vanilla</div>
+                      <div class="xsmall text-muted-cream">24-hour whole-pod steep</div>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="origin-entry">
+                      <div class="fw-medium text-cream small">72% Dark Cocoa</div>
+                      <div class="xsmall text-muted-cream">Single-estate ganache</div>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="origin-entry">
+                      <div class="fw-medium text-cream small">Jersey Double Cream</div>
+                      <div class="xsmall text-muted-cream">Morning pasture milk</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION 6: DISCOVER THE FLAVOURS (Frames 25 → 28)
+           Solid editorial folio framed around the live scroll-animated scoop
+      ================================================================ -->
+      <section id="flavours" class="story-section section-flavours d-flex align-items-center" aria-label="Discover the Flavours">
+        <div class="container">
+          <div class="row justify-content-between align-items-end mb-4 mb-lg-5" data-reveal="up">
+            <div class="col-lg-6">
+              <p class="editorial-kicker mb-2">The Collection</p>
+              <h2 class="section-title font-serif mb-0">
+                Discover the <span class="text-almond fst-italic">Flavours</span>
+              </h2>
+            </div>
+            <div class="col-lg-4 mt-2 mt-lg-0 text-lg-end">
+              <p class="story-copy ms-lg-auto mb-0">
+                Select any small-batch pint for tasting notes and serving pairings.
+              </p>
+            </div>
+          </div>
+
+          <div class="row g-4 justify-content-between align-items-center">
+            <!-- Left Editorial Folio Column -->
+            <div class="col-lg-4 col-md-6 d-flex flex-column gap-4">
+              <article class="flavour-entry" data-flavour="almond-creme" data-reveal="up" role="button" tabindex="0" aria-haspopup="dialog">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="flavour-line swatch-almond"></span>
+                  <span class="flavour-price font-serif">$14</span>
+                </div>
+                <h3 class="font-serif fs-3 text-cream mb-1">Toasted Almond Crème</h3>
+                <p class="small text-muted-cream mb-2">
+                  Bourbon vanilla custard folded with warm roasted Marcona almond shards.
+                </p>
+                <button type="button" class="btn-flavour-note">
+                  Tasting notes <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </article>
+
+              <article class="flavour-entry" data-flavour="velvet-noir" data-reveal="up" role="button" tabindex="0" aria-haspopup="dialog">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="flavour-line swatch-cocoa"></span>
+                  <span class="flavour-price font-serif">$15</span>
+                </div>
+                <h3 class="font-serif fs-3 text-cream mb-1">Velvet Noir Ganache</h3>
+                <p class="small text-muted-cream mb-2">
+                  Silky sweet cream marbled with slow-poured 72% Belgian dark chocolate.
+                </p>
+                <button type="button" class="btn-flavour-note">
+                  Tasting notes <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </article>
+            </div>
+
+            <!-- Open Center Canvas Space for the Live Scoop & Drop -->
+            <div class="col-lg-4 d-none d-lg-block" aria-hidden="true"></div>
+
+            <!-- Right Editorial Folio Column -->
+            <div class="col-lg-4 col-md-6 d-flex flex-column gap-4">
+              <article class="flavour-entry" data-flavour="madagascar-silk" data-reveal="up" role="button" tabindex="0" aria-haspopup="dialog">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="flavour-line swatch-cream"></span>
+                  <span class="flavour-price font-serif">$13</span>
+                </div>
+                <h3 class="font-serif fs-3 text-cream mb-1">Madagascar Silk</h3>
+                <p class="small text-muted-cream mb-2">
+                  Double-steeped Bourbon vanilla pods in cloud-light Normandy custard.
+                </p>
+                <button type="button" class="btn-flavour-note">
+                  Tasting notes <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </article>
+
+              <article class="flavour-entry" data-flavour="amber-praline" data-reveal="up" role="button" tabindex="0" aria-haspopup="dialog">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="flavour-line swatch-caramel"></span>
+                  <span class="flavour-price font-serif">$15</span>
+                </div>
+                <h3 class="font-serif fs-3 text-cream mb-1">Amber Sea-Salt Praline</h3>
+                <p class="small text-muted-cream mb-2">
+                  Burnt copper caramel spun with flaky Maldon salt and almond brittle.
+                </p>
+                <button type="button" class="btn-flavour-note">
+                  Tasting notes <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SECTION 7: THE FINAL CRAVING (Frames 29 → 31 — Final Frame Reveal)
+      ================================================================ -->
+      <section id="final-craving" class="story-section section-finale d-flex align-items-end" aria-label="The Final Craving">
+        <div class="container">
+          <div class="row justify-content-center text-center">
+            <div class="col-lg-7 col-md-10">
+              <div class="finale-block" data-reveal="up">
+                <p class="editorial-kicker mb-2">The Final Drop</p>
+                <h2 class="section-title-lg font-serif mb-3">
+                  Experience the <span class="text-almond fst-italic">Perfect Scoop.</span>
+                </h2>
+                <p class="lead-story mx-auto mb-4">
+                  Rich, creamy, and soft to the last drop. Order our chilled Tasting Box or revisit the signature collection.
+                </p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                  <button type="button" class="btn-atelier" data-bs-toggle="modal" data-bs-target="#shopModal">
+                    Shop Now
+                  </button>
+                  <a href="#flavours" class="btn-atelier-ghost">
+                    Discover Our Flavours
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      </div><!-- /.sections-flow -->
+
+    </div><!-- /#story-stage -->
+
+    <!-- ===================================================================
+         SECTION 8: FOOTER – STAY SWEET
+    ==================================================================== -->
+    <footer id="footer" class="site-footer bg-obsidian border-top border-cocoa" aria-label="Footer: Stay Sweet">
+      <div class="container py-5">
+        <div class="row gy-5 align-items-start py-lg-3">
+          <!-- Brand Column -->
+          <div class="col-lg-4 col-md-6">
+            <a class="d-inline-flex align-items-center gap-2 text-decoration-none mb-3" href="#hero">
+              <span class="nav-crest" aria-hidden="true">NC</span>
+              <span class="nav-wordmark">NOIR CRÈME</span>
+            </a>
+            <p class="text-muted-cream small lh-lg mb-4" style="max-width: 320px;">
+              Stay sweet. Small-batch artisanal ice cream slow-churned for velvet softness, warm roasted almond crunch, and unforgettable depth.
+            </p>
+            <div class="d-flex gap-3">
+              <a href="#hero" class="social-circle" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+              <a href="#hero" class="social-circle" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+              <a href="#hero" class="social-circle" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+              <a href="#hero" class="social-circle" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            </div>
+          </div>
+
+          <!-- Navigation Links -->
+          <div class="col-lg-2 col-6">
+            <h4 class="footer-heading text-uppercase mb-3">Story</h4>
+            <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+              <li><a href="#hero" class="footer-nav-link">First Temptation</a></li>
+              <li><a href="#perfect-scoop" class="footer-nav-link">The Perfect Scoop</a></li>
+              <li><a href="#creaminess" class="footer-nav-link">Art of Creaminess</a></li>
+              <li><a href="#indulgence" class="footer-nav-link">Indulgence</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-2 col-6">
+            <h4 class="footer-heading text-uppercase mb-3">Atelier</h4>
+            <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+              <li><a href="#craft" class="footer-nav-link">Our Origins</a></li>
+              <li><a href="#flavours" class="footer-nav-link">Signature Flavours</a></li>
+              <li><a href="#final-craving" class="footer-nav-link">Tasting Box</a></li>
+              <li><a href="#footer" class="footer-nav-link" data-bs-toggle="modal" data-bs-target="#shopModal">Shop Reserve</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Information -->
+          <div class="col-lg-4 col-md-6">
+            <h4 class="footer-heading text-uppercase mb-3">Boutique Salons</h4>
+            <ul class="list-unstyled text-muted-cream small d-flex flex-column gap-2 mb-0">
+              <li><i class="bi bi-geo-alt text-almond me-2"></i>142 Mercer Street, SoHo, New York</li>
+              <li><i class="bi bi-clock text-almond me-2"></i>Tue – Sun · 1:00 PM – 11:30 PM</li>
+              <li><i class="bi bi-envelope text-almond me-2"></i>concierge@noircreme.com</li>
+              <li><i class="bi bi-telephone text-almond me-2"></i>+1 (212) 555-0194</li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="border-cocoa my-4" />
+
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-muted-cream">
+          <span>© 2026 Noir Crème Gelateria. All rights reserved.</span>
+          <span class="text-custard font-serif fst-italic fs-6">Rich · Creamy · Delicious</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Flavour Tasting Notes Modal -->
+  <div class="modal fade" id="flavourModal" tabindex="-1" aria-labelledby="flavourModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content luxury-modal">
+        <div class="modal-header border-bottom border-cocoa">
+          <div>
+            <span id="flavourModalTag" class="xsmall text-uppercase tracking-wider text-almond fw-semibold">SIGNATURE</span>
+            <h5 class="modal-title font-serif fs-2 text-cream" id="flavourModalTitle">Flavour Name</h5>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p id="flavourModalDesc" class="text-muted-cream mb-4"></p>
+          <div class="row g-3 mb-4">
+            <div class="col-6">
+              <div class="modal-spec">
+                <span class="d-block xsmall text-uppercase text-almond">Softness Index</span>
+                <span id="flavourModalSoftness" class="fw-semibold text-cream">10 / 10 Velvet</span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="modal-spec">
+                <span class="d-block xsmall text-uppercase text-almond">Serving Temp</span>
+                <span id="flavourModalTemp" class="fw-semibold text-cream">-11.5°C</span>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="modal-spec">
+                <span class="d-block xsmall text-uppercase text-almond">Sommelier Pairing</span>
+                <span id="flavourModalPairing" class="fw-semibold text-cream">Espresso Cortado</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="modalOrderBtn" class="btn-atelier w-100 text-center">
+            Reserve This Flavour <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shop / Tasting Box Reserve Modal -->
+  <div class="modal fade" id="shopModal" tabindex="-1" aria-labelledby="shopModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content luxury-modal">
+        <div class="modal-header border-bottom border-cocoa">
+          <div>
+            <span class="xsmall text-uppercase tracking-wider text-almond fw-semibold">CHILLED EXPRESS RESERVE</span>
+            <h5 class="modal-title font-serif fs-2 text-cream" id="shopModalTitle">Order Your Tasting Box</h5>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="orderForm" novalidate>
+            <div class="mb-3">
+              <label for="orderName" class="form-label small text-muted-cream">Your Name</label>
+              <input type="text" class="form-control luxury-input" id="orderName" placeholder="Elena Laurent" required />
+            </div>
+            <div class="mb-3">
+              <label for="orderEmail" class="form-label small text-muted-cream">Email Address</label>
+              <input type="email" class="form-control luxury-input" id="orderEmail" placeholder="elena@example.com" required />
+            </div>
+            <div class="mb-4">
+              <label for="orderFlavour" class="form-label small text-muted-cream">Select Lead Pint (4-Pint Cooler · $54)</label>
+              <select class="form-select luxury-input" id="orderFlavour">
+                <option value="Toasted Almond Crème">Toasted Almond Crème (Signature)</option>
+                <option value="Velvet Noir Ganache">Velvet Noir Ganache</option>
+                <option value="Madagascar Silk">Madagascar Silk</option>
+                <option value="Amber Sea-Salt Praline">Amber Sea-Salt Praline</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-atelier w-100 text-center">
+              Confirm Chilled Order
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-4" style="z-index: 1090;">
+    <div id="orderToast" class="toast luxury-toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header bg-transparent border-bottom border-cocoa text-cream">
+        <span class="nav-crest me-2" style="width:24px;height:24px;font-size:0.65rem;">NC</span>
+        <strong class="me-auto font-serif fs-6">Order Confirmed</strong>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div id="orderToastBody" class="toast-body small text-muted-cream">
+        Your Noir Crème tasting box is reserved.
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- GSAP 3.12.5 & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Custom Scroll Animation & Canvas Engine -->
+  <script src="js/script.js"></script>
+</body>
+</html>

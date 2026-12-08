@@ -1,0 +1,778 @@
+/* ==========================================================================
+   NOIR CRÈME — Editorial Luxury Stylesheet
+   Solid obsidian, espresso, roasted almond, and warm cream palette
+   Zero backdrop-filter glassmorphism for 60fps compositing & authentic craft
+   ========================================================================== */
+
+:root {
+  --bg-obsidian: #090807;
+  --bg-espresso: #120e0b;
+  --bg-cocoa-surface: #17120e;
+
+  --cream-ivory: #f8e8d0;
+  --cream-custard: #e9c796;
+  --text-muted-cream: #bfb0a0;
+
+  --almond-amber: #c96f36;
+  --almond-copper: #df8c4e;
+  --cocoa-drip: #522818;
+  --hairline-cream: rgba(233, 199, 150, 0.16);
+  --hairline-strong: rgba(233, 199, 150, 0.34);
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ==========================================================================
+   BASE & TYPOGRAPHY
+   ========================================================================== */
+:root,
+html {
+  scroll-behavior: auto !important;
+}
+
+html,
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--cream-ivory);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image:
+    repeating-radial-gradient(circle at 27% 18%, transparent 0, rgba(248, 232, 208, 0.42) 0.45px, transparent 0.8px, transparent 4px);
+  background-size: 7px 7px;
+  mix-blend-mode: soft-light;
+}
+
+body.is-preloading {
+  overflow: hidden;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.bg-obsidian {
+  background-color: var(--bg-obsidian);
+}
+
+.text-cream {
+  color: var(--cream-ivory) !important;
+}
+
+.text-custard {
+  color: var(--cream-custard) !important;
+}
+
+.text-almond {
+  color: var(--almond-copper) !important;
+}
+
+.text-muted-cream {
+  color: var(--text-muted-cream) !important;
+}
+
+.border-cocoa {
+  border-color: var(--hairline-cream) !important;
+}
+
+.tracking-wider {
+  letter-spacing: 0.14em;
+}
+
+.xsmall {
+  font-size: 0.78rem;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-obsidian);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cocoa-drip);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--almond-amber);
+}
+
+/* ==========================================================================
+   PRELOADER
+   ========================================================================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: var(--bg-obsidian);
+  display: grid;
+  place-items: center;
+  transition: opacity 0.65s var(--ease-editorial), visibility 0.65s var(--ease-editorial);
+}
+
+.preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-brand {
+  font-size: 1.75rem;
+  letter-spacing: 0.28em;
+  color: var(--cream-ivory);
+}
+
+.preloader-tagline {
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  color: var(--almond-copper);
+}
+
+.preloader-track {
+  width: 200px;
+  height: 1px;
+  background: var(--hairline-cream);
+  overflow: hidden;
+}
+
+.preloader-fill {
+  width: 0%;
+  height: 100%;
+  background-color: var(--cream-custard);
+  transition: width 0.16s ease-out;
+}
+
+.preloader-percent {
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted-cream);
+}
+
+/* ==========================================================================
+   TOP PROGRESS LINE & NAVIGATION (SOLID, UNOBTRUSIVE, ZERO GLASS BLUR)
+   ========================================================================== */
+.top-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 1080;
+  pointer-events: none;
+}
+
+.top-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background-color: var(--almond-copper);
+  will-change: transform;
+}
+
+.luxury-nav {
+  padding: 1.25rem 0;
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
+}
+
+.luxury-nav.scrolled {
+  padding: 0.8rem 0;
+  background-color: #090807;
+  border-bottom-color: var(--hairline-cream);
+}
+
+.nav-crest {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--hairline-strong);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--cream-custard);
+}
+
+.nav-wordmark {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: 0.22em;
+  color: var(--cream-ivory);
+}
+
+.luxury-nav .nav-link {
+  color: rgba(248, 232, 208, 0.7);
+  font-size: 0.84rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  padding: 0.45rem 0.65rem;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.luxury-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0.2rem;
+  height: 1px;
+  background-color: var(--almond-copper);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s var(--ease-editorial);
+}
+
+.luxury-nav .nav-link:hover,
+.luxury-nav .nav-link.active {
+  color: var(--cream-ivory);
+}
+
+.luxury-nav .nav-link:hover::after,
+.luxury-nav .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   CUSTOM ATELIER BUTTONS (REFINED ARCHITECTURAL LINES, NOT PILLS)
+   ========================================================================== */
+.btn-atelier {
+  display: inline-block;
+  padding: 0.85rem 1.85rem;
+  background-color: var(--cream-custard);
+  color: #120b07;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border: 1px solid var(--cream-custard);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s var(--ease-editorial);
+}
+
+.btn-atelier:hover,
+.btn-atelier:focus-visible {
+  background-color: var(--almond-copper);
+  border-color: var(--almond-copper);
+  color: #090807;
+  transform: translateY(-1px);
+}
+
+.btn-atelier-ghost {
+  display: inline-block;
+  padding: 0.85rem 1.65rem;
+  background-color: transparent;
+  color: var(--cream-ivory);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-atelier-ghost:hover,
+.btn-atelier-ghost:focus-visible {
+  border-color: var(--cream-ivory);
+  background-color: rgba(248, 232, 208, 0.06);
+  color: var(--cream-ivory);
+}
+
+.btn-atelier-outline {
+  display: inline-block;
+  padding: 0.52rem 1.25rem;
+  background-color: transparent;
+  color: var(--cream-custard);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-atelier-outline:hover {
+  background-color: var(--cream-custard);
+  border-color: var(--cream-custard);
+  color: var(--bg-obsidian);
+}
+
+/* ==========================================================================
+   CONTINUOUS CANVAS STAGE (SECTIONS 1 – 7)
+   ========================================================================== */
+.story-stage {
+  position: relative;
+  background-color: var(--bg-obsidian);
+}
+
+.canvas-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--bg-obsidian);
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+.story-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+/* Subtle natural lighting scrim so unboxed editorial text remains sharp over frames
+   while blending the canvas outer margins & corner marks organically into #090807 */
+.canvas-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 48%, transparent 38%, rgba(9, 8, 7, 0.42) 78%, rgba(9, 8, 7, 0.88) 100%),
+    linear-gradient(90deg, rgba(9, 8, 7, 0.62) 0%, transparent 32%, transparent 68%, rgba(9, 8, 7, 0.62) 100%),
+    linear-gradient(180deg, rgba(9, 8, 7, 0.48) 0%, transparent 16%, transparent 74%, rgba(9, 8, 7, 0.9) 100%),
+    radial-gradient(circle at 2.2% 3.2%, rgba(9, 8, 7, 0.96) 0%, transparent 9%),
+    radial-gradient(circle at 95.5% 95.5%, rgba(9, 8, 7, 0.98) 0%, transparent 16%);
+}
+
+.sections-flow {
+  position: relative;
+  z-index: 2;
+  margin-top: -100vh;
+}
+
+.story-section {
+  min-height: 82vh;
+  padding: clamp(4.5rem, 8vh, 6.5rem) 0;
+  position: relative;
+}
+
+.story-section:not(.section-hero):not(.section-flavours):not(.section-finale) .editorial-block {
+  position: relative;
+  isolation: isolate;
+  text-shadow: 0 2px 18px rgba(9, 8, 7, 0.82);
+}
+
+.story-section:not(.section-hero):not(.section-flavours):not(.section-finale) .editorial-block[data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.story-section:not(.section-hero):not(.section-flavours):not(.section-finale) .editorial-block::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1.15rem -1.35rem;
+  background: linear-gradient(110deg, rgba(9, 8, 7, 0.96), rgba(9, 8, 7, 0.88));
+  border-left: 1px solid var(--hairline-strong);
+  border-radius: 2px;
+}
+
+.section-hero {
+  min-height: 100vh;
+}
+
+.section-flavours {
+  min-height: 94vh;
+}
+
+.section-finale {
+  min-height: 92vh;
+  padding-bottom: clamp(4rem, 8vh, 6.5rem);
+}
+
+.hero-content-wrap {
+  position: relative;
+  width: min(100%, 520px);
+  padding: 1.6rem 2.25rem 1.6rem 2.1rem;
+  margin-left: -2.1rem;
+  background:
+    linear-gradient(90deg, rgba(9, 8, 7, 0.92) 0%, rgba(9, 8, 7, 0.78) 78%, rgba(9, 8, 7, 0) 100%);
+}
+
+.hero-content-wrap::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.4rem;
+  bottom: 1.4rem;
+  width: 1px;
+  background: var(--hairline-strong);
+}
+
+/* ==========================================================================
+   EDITORIAL TYPOGRAPHY & UNBOXED SECTION COMPOSITIONS
+   ========================================================================== */
+.editorial-eyebrow {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--cream-custard);
+  letter-spacing: 0.02em;
+}
+
+.editorial-kicker {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--almond-copper);
+}
+
+.rule-accent {
+  display: block;
+  width: 44px;
+  height: 1px;
+  background-color: var(--almond-copper);
+}
+
+.display-luxury {
+  font-size: clamp(2.9rem, 5.8vw, 5rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--cream-ivory);
+}
+
+.section-title {
+  font-size: clamp(2.15rem, 3.8vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--cream-ivory);
+}
+
+.section-title-lg {
+  font-size: clamp(2.45rem, 4.8vw, 4rem);
+  font-weight: 500;
+  line-height: 1.08;
+  color: var(--cream-ivory);
+}
+
+.lead-story {
+  font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+  line-height: 1.72;
+  color: rgba(248, 232, 208, 0.86);
+  max-width: 440px;
+}
+
+.story-copy {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: rgba(248, 232, 208, 0.82);
+  max-width: 410px;
+}
+
+/* Subtle Hairline Scroll Cue */
+.scroll-indicator {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: opacity 0.35s ease;
+}
+
+.scroll-indicator.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scroll-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream-custard);
+}
+
+.scroll-hairline {
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(180deg, var(--cream-custard), transparent);
+}
+
+/* Section 3 Ledger */
+.ledger-list {
+  border-top: 1px solid var(--hairline-cream);
+}
+
+.ledger-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--hairline-cream);
+}
+
+.ledger-row dt {
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--cream-custard);
+}
+
+.ledger-row dd {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted-cream);
+  text-align: right;
+}
+
+/* Section 4 Literary Quote */
+.whisper-quote {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.38;
+}
+
+/* Section 5 Origin Ledger */
+.origin-entry {
+  border-top: 1px solid var(--hairline-cream);
+  padding-top: 0.85rem;
+}
+
+/* Section 6 Solid Matte Editorial Flavour Entries */
+.flavour-entry {
+  padding: 1.55rem 1.65rem;
+  background-color: var(--bg-espresso);
+  border: 1px solid var(--hairline-cream);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.35s var(--ease-editorial);
+}
+
+.flavour-entry:hover,
+.flavour-entry:focus-visible {
+  background-color: var(--bg-cocoa-surface);
+  border-color: var(--almond-copper);
+  transform: translateY(-3px);
+  outline: none;
+}
+
+.flavour-line {
+  width: 30px;
+  height: 2px;
+  display: inline-block;
+}
+
+.swatch-almond {
+  background-color: var(--almond-copper);
+}
+
+.swatch-cocoa {
+  background-color: #7c3b22;
+}
+
+.swatch-cream {
+  background-color: var(--cream-ivory);
+}
+
+.swatch-caramel {
+  background-color: #d99559;
+}
+
+.flavour-price {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--cream-custard);
+}
+
+.btn-flavour-note {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--almond-copper);
+  font-size: 0.82rem;
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.flavour-entry:hover .btn-flavour-note,
+.btn-flavour-note:hover {
+  color: var(--cream-ivory);
+  border-bottom-color: var(--cream-ivory);
+}
+
+/* ==========================================================================
+   SUBTLE REVEAL TRANSITIONS (INTERSECTION OBSERVER)
+   ========================================================================== */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s var(--ease-editorial), transform 0.75s var(--ease-editorial);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   SECTION 8: FOOTER – STAY SWEET
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  z-index: 10;
+  background-color: #0c0908;
+}
+
+.footer-heading {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--almond-copper);
+}
+
+.footer-nav-link {
+  color: var(--text-muted-cream);
+  text-decoration: none;
+  font-size: 0.86rem;
+  transition: color 0.25s ease;
+}
+
+.footer-nav-link:hover {
+  color: var(--cream-ivory);
+}
+
+.social-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--hairline-cream);
+  color: var(--cream-custard);
+  text-decoration: none;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.social-circle:hover {
+  background-color: var(--cream-custard);
+  border-color: var(--cream-custard);
+  color: var(--bg-obsidian);
+}
+
+/* ==========================================================================
+   MODALS & TOASTS (SOLID LUXURY ESPRESSO)
+   ========================================================================== */
+.luxury-modal,
+.luxury-toast {
+  background-color: var(--bg-espresso);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 4px;
+  color: var(--cream-ivory);
+}
+
+.modal-spec {
+  padding: 0.85rem 1rem;
+  background-color: var(--bg-obsidian);
+  border: 1px solid var(--hairline-cream);
+}
+
+.luxury-input {
+  background-color: var(--bg-obsidian) !important;
+  border: 1px solid var(--hairline-strong) !important;
+  color: var(--cream-ivory) !important;
+  border-radius: 2px !important;
+  padding: 0.72rem 0.9rem !important;
+}
+
+.luxury-input:focus {
+  border-color: var(--almond-copper) !important;
+  box-shadow: none !important;
+}
+
+.luxury-input option {
+  background-color: var(--bg-espresso);
+  color: var(--cream-ivory);
+}
+
+/* ==========================================================================
+   RESPONSIVE REFINEMENTS
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .luxury-nav .navbar-collapse {
+    margin-top: 0.85rem;
+    padding: 1.15rem 1.25rem;
+    background-color: #0e0b09;
+    border: 1px solid var(--hairline-cream);
+  }
+
+  .story-section {
+    min-height: 92vh;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .canvas-scrim {
+    background:
+      linear-gradient(180deg, rgba(9, 8, 7, 0.55) 0%, transparent 28%, transparent 58%, rgba(9, 8, 7, 0.92) 100%),
+      radial-gradient(circle at 3% 4%, rgba(9, 8, 7, 0.96) 0%, transparent 15%),
+      radial-gradient(circle at 95% 95%, rgba(9, 8, 7, 0.98) 0%, transparent 22%);
+  }
+
+  .hero-content-wrap {
+    width: calc(100% + 1.25rem);
+    margin-left: -0.75rem;
+    padding: 1.25rem 1.25rem 1.25rem 0.75rem;
+    background: linear-gradient(180deg, rgba(9, 8, 7, 0.78), rgba(9, 8, 7, 0.94));
+  }
+
+  .hero-content-wrap::before {
+    top: 1.05rem;
+    bottom: 1.05rem;
+  }
+
+  .story-section:not(.section-hero):not(.section-flavours):not(.section-finale) .editorial-block::before {
+    inset: -0.8rem -0.65rem;
+  }
+
+  .section-hero {
+    align-items: flex-end !important;
+    padding-bottom: 5.75rem;
+  }
+
+  .ledger-row {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .ledger-row dd {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
